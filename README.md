@@ -8,6 +8,44 @@ A headless, agent-friendly Python template for CiteSpace-style bibliometric visu
 
 ---
 
+## 画廊 / Gallery
+
+完整画廊：[`index.html`](index.html)
+
+| 聚类视图 | 聚类配色 |
+|---|---|
+| ![聚类视图](figures/cluster_map.png) | ![聚类配色](figures/cluster_map_cluster_color.png) |
+| ![关键词时间线](figures/timeline.png) | ![关键词时区图](figures/timezone.png) |
+| ![突现关键词](figures/burst.png) | ![作者共现](figures/author_cooccurrence.png) |
+| ![文献共被引](figures/reference_cocitation.png) | ![双图叠加](figures/dual_map_overlay.png) |
+| ![景观视图](figures/landscape.png) | ![环形视图](figures/circular_view.png) |
+| ![OpenAlex 真实数据](figures/openalex_balanced.png) | ![OpenAlex 时间线](figures/openalex_timeline.png) |
+
+<details>
+<summary>展开全部 29 张 / Expand all 29 images</summary>
+
+| 图 1 | 图 2 |
+|---|---|
+| ![关键词聚类](figures/cluster_map.png) | ![关键词聚类配色](figures/cluster_map_cluster_color.png) |
+| ![关键词时间线](figures/timeline.png) | ![关键词时区图](figures/timezone.png) |
+| ![突现关键词](figures/burst.png) | ![年发文量](figures/annual_production.png) |
+| ![作者共现](figures/author_cooccurrence.png) | ![机构共现](figures/institution_cooccurrence.png) |
+| ![文献共被引](figures/reference_cocitation.png) | ![作者共被引](figures/author_cocitation.png) |
+| ![期刊共被引](figures/journal_cocitation.png) | ![国家合作网络](figures/country_collaboration.png) |
+| ![文献耦合](figures/bibliographic_coupling.png) | ![双图叠加](figures/dual_map_overlay.png) |
+| ![聚类依赖](figures/cluster_dependency.png) | ![景观视图](figures/landscape.png) |
+| ![环形视图](figures/circular_view.png) | ![引文上下文](figures/citation_context.png) |
+| ![结构性变异分析](figures/structural_variation.png) | ![OpenAlex 默认配色](figures/openalex_balanced.png) |
+| ![OpenAlex 密集版](figures/openalex_dense.png) | ![OpenAlex 展示版](figures/openalex_presentation.png) |
+| ![OpenAlex science mapping](figures/openalex_science_mapping.png) | ![OpenAlex bibliometrics](figures/openalex_bibliometrics.png) |
+| ![OpenAlex research evaluation](figures/openalex_research_evaluation.png) | ![OpenAlex knowledge graph](figures/openalex_knowledge_graph.png) |
+| ![OpenAlex 年发文量](figures/openalex_annual_production.png) | ![OpenAlex 时间线](figures/openalex_timeline.png) |
+| ![OpenAlex 时区图](figures/openalex_timezone.png) |  |
+
+</details>
+
+---
+
 ## 中文
 
 ### 能画什么
