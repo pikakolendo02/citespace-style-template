@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "citespace-style-template"
-version = "0.1.0"
+version = "0.2.0"
 description = "Headless, agent-friendly Python templates for CiteSpace-style bibliometric visualizations"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -24,9 +24,10 @@ dev = ["pytest>=7"]
 [project.scripts]
 citespace-style-demo = "render_demo:main"
 citespace-openalex-demo = "openalex_demo:main"
+citespace-agent = "agent_adapter:main"
 
 [tool.setuptools]
-py-modules = ["citespace_style", "render_demo", "openalex_demo"]
+py-modules = ["citespace_style", "render_demo", "openalex_demo", "agent_adapter"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
