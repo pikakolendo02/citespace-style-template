@@ -8,6 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import networkx as nx
 
+from agent_adapter import render_keyword_map
 from citespace_style import (
     configure_style,
     draw_annual_production,
@@ -47,6 +48,25 @@ class StyleTemplateSmokeTests(unittest.TestCase):
         self.assertAlmostEqual(fs(10), 12)
         self.assertAlmostEqual(ns(20), 30)
         self.assertAlmostEqual(es(2), 1.6)
+
+    def test_agent_adapter_render(self):
+        payload = {
+            "title": "agent map",
+            "year_range": [2010, 2025],
+            "cluster_names": {"0": "alpha", "1": "beta"},
+            "nodes": [
+                {"id": "a", "cluster": 0, "freq": 20, "year": 2015},
+                {"id": "b", "cluster": 1, "freq": 15, "year": 2018},
+            ],
+            "edges": [{"source": "a", "target": "b", "weight": 3}],
+            "style": {"font_scale": 1.1, "node_scale": 1.2, "edge_scale": 0.9},
+            "output": os.path.join(tempfile.gettempdir(), "citespace_agent_test.png"),
+        }
+        result = render_keyword_map(payload)
+        self.assertTrue(result["ok"])
+        self.assertTrue(os.path.exists(result["output"]))
+        self.assertEqual(result["nodes"], 2)
+        self.assertEqual(result["edges"], 1)
 
     def test_cluster_map_render(self):
         fig, ax = plt.subplots()
