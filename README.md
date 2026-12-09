@@ -36,6 +36,8 @@ A headless, agent-friendly Python template for CiteSpace-style bibliometric visu
 
 ```bash
 pip install -e .
+# 或从 GitHub 安装 / Or install from GitHub
+pip install git+https://github.com/pikakolendo02/citespace-style-template.git
 ```
 
 依赖：Python 3.9+、NumPy、Matplotlib、NetworkX。
@@ -90,6 +92,68 @@ draw_cluster_map(
 fig.savefig("map.png", dpi=180, bbox_inches="tight")
 ```
 
+### Agent 接入
+
+项目提供三种接入方式：Python 函数、JSON CLI、MCP 工具封装。
+
+**1. Python tool calling**
+
+直接把 `render_keyword_map()` 暴露给支持 function calling 的 agent：
+
+```python
+from agent_adapter import render_keyword_map
+
+result = render_keyword_map({
+    "title": "Keyword co-occurrence",
+    "year_range": [2010, 2025],
+    "color_mode": "cluster",
+    "cluster_names": {"0": "digital governance", "1": "artificial intelligence"},
+    "nodes": [
+        {"id": "digital governance", "cluster": 0, "freq": 30, "year": 2018},
+        {"id": "artificial intelligence", "cluster": 1, "freq": 40, "year": 2020},
+    ],
+    "edges": [
+        {"source": "digital governance", "target": "artificial intelligence", "weight": 5},
+    ],
+    "style": {"font_scale": 1.1, "node_scale": 1.2, "edge_scale": 0.9},
+    "output": "map.png",
+})
+```
+
+返回值是 JSON 可序列化清单，包含 `ok`、输出路径、节点数、边数、聚类数和样式配置。
+
+**2. JSON stdin/stdout CLI**
+
+```bash
+cat job.json | citespace-agent
+citespace-agent --input job.json --mode keyword
+citespace-agent --input openalex_job.json --mode openalex
+```
+
+`job.json` 的最小结构：
+
+```json
+{
+  "title": "Keyword co-occurrence",
+  "year_range": [2010, 2025],
+  "color_mode": "cluster",
+  "cluster_names": {"0": "digital governance", "1": "artificial intelligence"},
+  "nodes": [
+    {"id": "digital governance", "cluster": 0, "freq": 30, "year": 2018},
+    {"id": "artificial intelligence", "cluster": 1, "freq": 40, "year": 2020}
+  ],
+  "edges": [
+    {"source": "digital governance", "target": "artificial intelligence", "weight": 5}
+  ],
+  "style": {"font_scale": 1.1, "node_scale": 1.2, "edge_scale": 0.9},
+  "output": "map.png"
+}
+```
+
+**3. MCP 封装建议**
+
+在 MCP server 中注册一个 `render_keyword_map` 工具，参数使用上面的 JSON schema，工具内部调用 `agent_adapter.render_keyword_map()`，再把返回的 manifest 作为工具结果返回即可。OpenAlex 模式对应 `render_openalex_map()`，额外接收 `query`、`per_page`、`max_keywords`。
+
 ### 真实数据说明
 
 OpenAlex 示例只使用公开元数据，不需要 API key。脚本默认查询 `bibliometric mapping`，可通过 `--query` 修改。OpenAlex 的数据以 CC0 提供；本仓库不内置原始抓取结果。
@@ -131,6 +195,8 @@ Gallery: [`index.html`](index.html)
 
 ```bash
 pip install -e .
+# 或从 GitHub 安装 / Or install from GitHub
+pip install git+https://github.com/pikakolendo02/citespace-style-template.git
 ```
 
 Requires Python 3.9+, NumPy, Matplotlib, and NetworkX.
@@ -153,6 +219,68 @@ configure_style(font_scale=1.15, node_scale=1.25, edge_scale=0.90)
 ```
 
 The multipliers apply to titles, cluster labels, node labels, ticks, node sizes, burst markers, centrality rings, stars, links, and arrows. Dense networks automatically use lighter hulls and links, smaller nodes, peripheral cluster labels, and tree rings on only the top eight nodes.
+
+### Agent integration
+
+Three integration paths are supported: Python functions, a JSON CLI, and MCP tool wrappers.
+
+**1. Python tool calling**
+
+Expose `render_keyword_map()` directly to a function-calling agent:
+
+```python
+from agent_adapter import render_keyword_map
+
+result = render_keyword_map({
+    "title": "Keyword co-occurrence",
+    "year_range": [2010, 2025],
+    "color_mode": "cluster",
+    "cluster_names": {"0": "digital governance", "1": "artificial intelligence"},
+    "nodes": [
+        {"id": "digital governance", "cluster": 0, "freq": 30, "year": 2018},
+        {"id": "artificial intelligence", "cluster": 1, "freq": 40, "year": 2020},
+    ],
+    "edges": [
+        {"source": "digital governance", "target": "artificial intelligence", "weight": 5},
+    ],
+    "style": {"font_scale": 1.1, "node_scale": 1.2, "edge_scale": 0.9},
+    "output": "map.png",
+})
+```
+
+The return value is a JSON-serializable manifest with `ok`, output path, node/edge/cluster counts, and style settings.
+
+**2. JSON stdin/stdout CLI**
+
+```bash
+cat job.json | citespace-agent
+citespace-agent --input job.json --mode keyword
+citespace-agent --input openalex_job.json --mode openalex
+```
+
+Minimal `job.json`:
+
+```json
+{
+  "title": "Keyword co-occurrence",
+  "year_range": [2010, 2025],
+  "color_mode": "cluster",
+  "cluster_names": {"0": "digital governance", "1": "artificial intelligence"},
+  "nodes": [
+    {"id": "digital governance", "cluster": 0, "freq": 30, "year": 2018},
+    {"id": "artificial intelligence", "cluster": 1, "freq": 40, "year": 2020}
+  ],
+  "edges": [
+    {"source": "digital governance", "target": "artificial intelligence", "weight": 5}
+  ],
+  "style": {"font_scale": 1.1, "node_scale": 1.2, "edge_scale": 0.9},
+  "output": "map.png"
+}
+```
+
+**3. MCP wrapper pattern**
+
+Register a `render_keyword_map` MCP tool using the JSON schema above, call `agent_adapter.render_keyword_map()` inside the tool, and return the manifest as the tool result. OpenAlex mode maps to `render_openalex_map()` and additionally accepts `query`, `per_page`, and `max_keywords`.
 
 ### Data and scope
 
