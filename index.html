@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CiteSpace 风格模板（模拟数据）</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 28px 56px; background: #FFFFFF; color: #222222;
+         font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; line-height: 1.6; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 500; margin: 0 0 8px; }
+  h2 { font-size: 16px; font-weight: 500; margin: 30px 0 10px; }
+  p.note { color: #5F5E5A; font-size: 13px; margin: 0 0 22px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; }
+  .card { border: 0.5px solid #D8D8D8; border-radius: 12px; padding: 14px; background: #FFFFFF; }
+  .card img { width: 100%; height: auto; display: block; border-radius: 6px; background: #FFFFFF; }
+  .caption { margin-top: 10px; font-size: 13px; color: #5F5E5A; }
+  ul { font-size: 13px; color: #444441; padding-left: 20px; }
+  code { font-family: "Sarasa Mono SC", monospace; font-size: 12px; color: #185FA5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>CiteSpace 风格模板（模拟数据）</h1>
+  <p class="note">参考 CiteSpace 官方 gallery 与公开论文中的成品图，复刻其视觉编码；未使用 CiteSpace 源码。数据均为人工构造，仅用于版式示意。</p>
+  <h2>关键词与主题演化</h2>
+  <div class="grid">
+      <article class="card">
+        <img src="figures/cluster_map.png" alt="聚类视图（时间配色）：柔边聚类云、小节点、#编号标签、红点突现、紫环高中心性、顶部年代色条。">
+        <div class="caption">聚类视图（时间配色）：柔边聚类云、小节点、#编号标签、红点突现、紫环高中心性、顶部年代色条。</div>
+      </article>
+      <article class="card">
+        <img src="figures/cluster_map_cluster_color.png" alt="聚类视图（聚类配色）：每个聚类使用独立颜色，最大聚类自动映射为红色，对应 CiteSpace 的 cluster-based rainbow 模式。">
+        <div class="caption">聚类视图（聚类配色）：每个聚类使用独立颜色，最大聚类自动映射为红色，对应 CiteSpace 的 cluster-based rainbow 模式。</div>
+      </article>
+      <article class="card">
+        <img src="figures/timeline.png" alt="时间线视图：横轴年份、纵轴聚类，节点位于首次出现年份，线段表示持续区间，背景加入密集小节点。">
+        <div class="caption">时间线视图：横轴年份、纵轴聚类，节点位于首次出现年份，线段表示持续区间，背景加入密集小节点。</div>
+      </article>
+      <article class="card">
+        <img src="figures/timezone.png" alt="时区视图：按年份分列，淡粉色年份带，连线颜色随年份由蓝转红。">
+        <div class="caption">时区视图：按年份分列，淡粉色年份带，连线颜色随年份由蓝转红。</div>
+      </article>
+      <article class="card">
+        <img src="figures/burst.png" alt="突现词视图：浅蓝为未出现，深蓝为已出现，红色为突现区间，右侧列出 Year / Strength / Begin / End。">
+        <div class="caption">突现词视图：浅蓝为未出现，深蓝为已出现，红色为突现区间，右侧列出 Year / Strength / Begin / End。</div>
+      </article>
+  </div>
+  <h2>作者、机构与引文网络</h2>
+  <div class="grid">
+      <article class="card">
+        <img src="figures/annual_production.png" alt="年发文量：浅蓝柱表示年度发文量，红线表示变化趋势，节点上方标出具体数值。">
+        <div class="caption">年发文量：浅蓝柱表示年度发文量，红线表示变化趋势，节点上方标出具体数值。</div>
+      </article>
+      <article class="card">
+        <img src="figures/author_cooccurrence.png" alt="作者共现图谱：节点为作者，边为共同发文关系，节点大小表示发文量。">
+        <div class="caption">作者共现图谱：节点为作者，边为共同发文关系，节点大小表示发文量。</div>
+      </article>
+      <article class="card">
+        <img src="figures/institution_cooccurrence.png" alt="机构共现图谱：节点为机构，边为合作发文关系，节点大小表示机构发文量。">
+        <div class="caption">机构共现图谱：节点为机构，边为合作发文关系，节点大小表示机构发文量。</div>
+      </article>
+      <article class="card">
+        <img src="figures/reference_cocitation.png" alt="文献共被引图谱：节点为参考文献，边表示两篇文献被同一批论文共同引用。">
+        <div class="caption">文献共被引图谱：节点为参考文献，边表示两篇文献被同一批论文共同引用。</div>
+      </article>
+      <article class="card">
+        <img src="figures/author_cocitation.png" alt="作者共被引图谱：节点为被引作者，边表示两个作者经常被同一批论文共同引用。">
+        <div class="caption">作者共被引图谱：节点为被引作者，边表示两个作者经常被同一批论文共同引用。</div>
+      </article>
+      <article class="card">
+        <img src="figures/journal_cocitation.png" alt="期刊共被引图谱：节点为被引期刊，边表示两个期刊经常被同一批论文共同引用。">
+        <div class="caption">期刊共被引图谱：节点为被引期刊，边表示两个期刊经常被同一批论文共同引用。</div>
+      </article>
+  </div>
+  <h2>扩展视图</h2>
+  <div class="grid">
+      <article class="card">
+        <img src="figures/country_collaboration.png" alt="国家合作网络：节点为国家，边表示国际合作发文关系。">
+        <div class="caption">国家合作网络：节点为国家，边表示国际合作发文关系。</div>
+      </article>
+      <article class="card">
+        <img src="figures/bibliographic_coupling.png" alt="文献耦合图谱：节点为论文，边表示两篇论文共享参考文献。">
+        <div class="caption">文献耦合图谱：节点为论文，边表示两篇论文共享参考文献。</div>
+      </article>
+      <article class="card">
+        <img src="figures/dual_map_overlay.png" alt="双图叠加：左侧为被引期刊图，右侧为施引期刊图，中间弧线表示期刊间的引用流动。">
+        <div class="caption">双图叠加：左侧为被引期刊图，右侧为施引期刊图，中间弧线表示期刊间的引用流动。</div>
+      </article>
+      <article class="card">
+        <img src="figures/cluster_dependency.png" alt="聚类依赖图：用粗箭头表示聚类之间的依赖和演化方向。">
+        <div class="caption">聚类依赖图：用粗箭头表示聚类之间的依赖和演化方向。</div>
+      </article>
+      <article class="card">
+        <img src="figures/landscape.png" alt="景观视图：用三维密度曲面表现知识聚类的地形与峰值。">
+        <div class="caption">景观视图：用三维密度曲面表现知识聚类的地形与峰值。</div>
+      </article>
+      <article class="card">
+        <img src="figures/circular_view.png" alt="环形视图：把聚类沿圆周排布，突出聚类间关系。">
+        <div class="caption">环形视图：把聚类沿圆周排布，突出聚类间关系。</div>
+      </article>
+      <article class="card">
+        <img src="figures/citation_context.png" alt="引文上下文：用绿色、红色、灰色区分支持、反对和提及关系。">
+        <div class="caption">引文上下文：用绿色、红色、灰色区分支持、反对和提及关系。</div>
+      </article>
+      <article class="card">
+        <img src="figures/structural_variation.png" alt="结构性变异分析：红色星号标记跨聚类边界节点，红线标出关键路径。">
+        <div class="caption">结构性变异分析：红色星号标记跨聚类边界节点，红线标出关键路径。</div>
+      </article>
+  </div>
+
+  <h2>真实数据压测（OpenAlex）</h2>
+  <div class="grid">
+      <article class="card">
+        <img src="figures/openalex_balanced.png" alt="OpenAlex 真实文献压测：默认字号与节点大小，70 个关键词、661 条共现边。">
+        <div class="caption">OpenAlex 真实文献压测：默认字号与节点大小，70 个关键词、661 条共现边。</div>
+      </article>
+      <article class="card">
+        <img src="figures/openalex_dense.png" alt="OpenAlex 真实文献压测：缩小字号、节点和连线，适合高密度网络。">
+        <div class="caption">OpenAlex 真实文献压测：缩小字号、节点和连线，适合高密度网络。</div>
+      </article>
+      <article class="card">
+        <img src="figures/openalex_presentation.png" alt="OpenAlex 真实文献压测：放大字号、节点和连线，适合汇报展示。">
+        <div class="caption">OpenAlex 真实文献压测：放大字号、节点和连线，适合汇报展示。</div>
+      </article>
+  </div>
+  <h2>抄过来的视觉规则</h2>
+  <ul>
+    <li>白底、无坐标轴、节点为小圆点；节点越大表示频次或被引越高。</li>
+    <li>支持两种配色：时间配色按紫蓝 → 青绿 → 黄橙 → 红渐变并配年代色条；聚类配色按聚类分配彩虹色。</li>
+    <li>聚类用多层柔边半透明区域勾勒，标签写作 <code>#编号 聚类名</code>，颜色与聚类一致。</li>
+    <li>突现节点用红色实心点和淡红光晕；高中介中心性节点加紫色外环；持续活动节点可叠加时间色树轮环。</li>
+    <li>跨聚类连线改为渐变弧形粗箭头；时间线与时区加入密集小节点、淡背景带和柔边聚类云。</li>
+    <li>突现词视图用浅蓝 / 深蓝 / 红三段表示未出现 / 已出现 / 突现，并列出 Year、Strength、Begin、End。</li>
+    <li>作者共现、机构共现、文献共被引、作者共被引、期刊共被引复用同一套聚类模板，只改变节点语义与边的定义。</li>
+  </ul>
+</div>
+</body>
+</html>
