@@ -47,9 +47,10 @@ pip install git+https://github.com/pikakolendo02/citespace-style-template.git
 ```bash
 python render_demo.py
 python openalex_demo.py --query "bibliometric mapping" --per-page 150
+python openalex_gallery.py
 ```
 
-`render_demo.py` 使用 dummy data 生成全部图型；`openalex_demo.py` 会从 OpenAlex 拉取一批真实文献，生成 70 个关键词的共现网络，并输出默认、密集、展示三种缩放版本。
+`render_demo.py` 使用 dummy data 生成全部图型；`openalex_demo.py` 会从 OpenAlex 拉取一批真实文献，生成 70 个关键词的共现网络，并输出默认、密集、展示三种缩放版本；`openalex_gallery.py` 会额外生成 science mapping、bibliometrics、research evaluation、knowledge graph 四个专题，以及真实数据的年发文量、时间线和时区图。
 
 ### 字号与散点大小
 
@@ -224,9 +225,10 @@ Requires Python 3.9+, NumPy, Matplotlib, and NetworkX.
 ```bash
 python render_demo.py
 python openalex_demo.py --query "bibliometric mapping" --per-page 150
+python openalex_gallery.py
 ```
 
-The first command renders every supported view with dummy data. The second fetches a small OpenAlex sample and renders a 70-keyword co-occurrence network in balanced, dense, and presentation styles.
+The first command renders every supported view with dummy data. The second fetches a small OpenAlex sample and renders a 70-keyword co-occurrence network in balanced, dense, and presentation styles. The third builds four additional OpenAlex topic maps plus real-data annual production, timeline, and timezone views.
 
 ### Typography and marker scaling
 

@@ -325,11 +325,11 @@ def draw_timezone(ax, keywords, cluster_names, ymin, ymax, title):
                 ax.text(k["first"] + 0.08, y + 0.05, k["word"], fontsize=fs(7.8),
                         color="#444444", va="bottom", family=FONT, zorder=4,
                         bbox=dict(facecolor="white", edgecolor="none", alpha=0.65, pad=0.15))
-        ax.text(ymax + 0.4, c * 2.2 + 0.13 * (len(items) - 1) / 2,
+        ax.text(ymax + 1.2, c * 2.2 + 0.13 * (len(items) - 1) / 2,
                 f"#{c} {name}", color=CLUSTER_COLORS[c], fontsize=fs(9),
                 va="center", family=FONT)
 
-    ax.set_xlim(ymin - 0.6, ymax + 3.0)
+    ax.set_xlim(ymin - 0.6, ymax + 4.0)
     ax.set_ylim(-0.8, (len(cluster_names) - 1) * 2.2 + 2.0)
     ax.set_xticks(range(ymin, ymax + 1))
     ax.set_yticks([])

@@ -286,6 +286,13 @@ def write_html(images):
         ("openalex_balanced.png", "OpenAlex 真实文献压测：默认字号与节点大小，70 个关键词、661 条共现边。"),
         ("openalex_dense.png", "OpenAlex 真实文献压测：缩小字号、节点和连线，适合高密度网络。"),
         ("openalex_presentation.png", "OpenAlex 真实文献压测：放大字号、节点和连线，适合汇报展示。"),
+        ("openalex_science_mapping.png", "OpenAlex 专题：science mapping，50 个关键词。"),
+        ("openalex_bibliometrics.png", "OpenAlex 专题：bibliometrics，50 个关键词。"),
+        ("openalex_research_evaluation.png", "OpenAlex 专题：research evaluation，50 个关键词。"),
+        ("openalex_knowledge_graph.png", "OpenAlex 专题：knowledge graph，50 个关键词。"),
+        ("openalex_annual_production.png", "OpenAlex 真实数据年发文量：2010–2025 年趋势。"),
+        ("openalex_timeline.png", "OpenAlex 真实数据关键词时间线。"),
+        ("openalex_timezone.png", "OpenAlex 真实数据关键词时区图。"),
     ]
     realdata_captions = [
         item for item in realdata_captions
