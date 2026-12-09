@@ -154,6 +154,24 @@ citespace-agent --input openalex_job.json --mode openalex
 
 在 MCP server 中注册一个 `render_keyword_map` 工具，参数使用上面的 JSON schema，工具内部调用 `agent_adapter.render_keyword_map()`，再把返回的 manifest 作为工具结果返回即可。OpenAlex 模式对应 `render_openalex_map()`，额外接收 `query`、`per_page`、`max_keywords`。
 
+### 在你的 Agent 里快速安装
+
+把下面这段直接复制给你的 coding agent 或通用 agent：
+
+```text
+请帮我在当前环境安装 citespace-style-template，并完成一次最小验证：
+
+1. 运行 pip install git+https://github.com/pikakolendo02/citespace-style-template.git
+2. 运行 python -c "import citespace_style, agent_adapter" 验证安装
+3. 阅读 README 中的 Agent integration 部分
+4. 运行 citespace-style-demo 生成一份 dummy data 画廊；如果运行太慢，可改用 agent_adapter.render_keyword_map() 只画一张最小网络图
+5. 把生成的图片路径和 JSON manifest 返回给我
+
+如果我随后提供 nodes/edges JSON，请使用 citespace-agent --input job.json --mode keyword 渲染；如果是文献检索任务，可使用 citespace-agent --input openalex_job.json --mode openalex。
+
+不要修改 GitHub 仓库。遇到网络、权限或依赖冲突时，先说明具体阻塞，不要静默跳过。
+```
+
 ### 真实数据说明
 
 OpenAlex 示例只使用公开元数据，不需要 API key。脚本默认查询 `bibliometric mapping`，可通过 `--query` 修改。OpenAlex 的数据以 CC0 提供；本仓库不内置原始抓取结果。
@@ -281,6 +299,24 @@ Minimal `job.json`:
 **3. MCP wrapper pattern**
 
 Register a `render_keyword_map` MCP tool using the JSON schema above, call `agent_adapter.render_keyword_map()` inside the tool, and return the manifest as the tool result. OpenAlex mode maps to `render_openalex_map()` and additionally accepts `query`, `per_page`, and `max_keywords`.
+
+### Quick install prompt for your agent
+
+Copy the following prompt into your coding agent or general-purpose agent:
+
+```text
+Please install citespace-style-template in the current environment and run a minimal verification:
+
+1. Run pip install git+https://github.com/pikakolendo02/citespace-style-template.git
+2. Run python -c "import citespace_style, agent_adapter" to verify the installation
+3. Read the Agent integration section in the README
+4. Run citespace-style-demo to generate the dummy-data gallery. If it is too slow, use agent_adapter.render_keyword_map() to render only one minimal network map
+5. Return the generated image paths and JSON manifest to me
+
+If I provide nodes/edges JSON later, render it with citespace-agent --input job.json --mode keyword. For literature-search tasks, you may use citespace-agent --input openalex_job.json --mode openalex.
+
+Do not modify the GitHub repository. If you hit network, permission, or dependency conflicts, explain the exact blocker instead of silently skipping steps.
+```
 
 ### Data and scope
 
